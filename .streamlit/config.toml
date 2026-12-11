@@ -1,0 +1,11 @@
+# Tema dasar Streamlit — diselaraskan dengan app/ui/theme.py
+[theme]
+base = "light"
+primaryColor = "#15803D"
+backgroundColor = "#F4F7F3"
+secondaryBackgroundColor = "#EEF4EE"
+textColor = "#15251C"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,30 @@
+{
+  "source_root": "D:\\STT Wastukancana\\SEMESTER 7\\PEMROSESAN CITRA DIGITAL\\TUGAS\\Kelompok\\waste_classification\\dataset\\raw\\realwaste-main\\RealWaste",
+  "initial_total_files": 4752,
+  "stages": {
+    "non_image_excluded": 0,
+    "ambiguous_category_excluded": 495,
+    "unknown_category_excluded": 0,
+    "broken_images_excluded": 0,
+    "low_resolution_flagged": 0,
+    "exact_duplicates_removed": 0,
+    "exact_duplicates_detail": [],
+    "copied_to_selected": 4257,
+    "copy_errors": 0,
+    "final_selected_total": 4257,
+    "final_by_class": {
+      "Anorganik": 3410,
+      "Organik": 847
+    },
+    "final_by_subcategory": {
+      "Plastic": 921,
+      "Metal": 790,
+      "Paper": 500,
+      "Cardboard": 461,
+      "Vegetation": 436,
+      "Glass": 420,
+      "Food Organics": 411,
+      "Textile Trash": 318
+    }
+  }
+}

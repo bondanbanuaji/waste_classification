@@ -1,0 +1,81 @@
+{
+  "sumber": "hasil training nyata — scripts/model_training.py",
+  "tensorflow_version": "2.20.0",
+  "python": "3.12.14",
+  "bobot_awal": "imagenet",
+  "arsitektur": "MobileNetV2 (include_top=False) + GlobalAveragePooling2D + Dense(128,ReLU) + Dropout(0.3) + Dense(2,Softmax)",
+  "input": "224x224 RGB; preprocess_input MobileNetV2 ke [-1,1]",
+  "augmentasi_training": "rotasi +-15 derajat, flip horizontal, zoom 10%, pergeseran 10%, kecerahan 0,9-1,1 (dinamis, training saja)",
+  "class_weight_diterapkan_sebagai": "sample_weight per batch di dataset training",
+  "class_weight": {
+    "Anorganik": 0.6238474434199497,
+    "Organik": 2.518612521150592
+  },
+  "random_state": 42,
+  "batch_size": 32,
+  "optimizer_head": "Adam lr=0.0001",
+  "optimizer_finetune": "Adam lr=1e-05, 32 lapisan terakhir",
+  "epochs_frozen": 8,
+  "epochs_finetune": 4,
+  "total_epochs": 12,
+  "waktu_training_detik": 3895.1,
+  "jumlah_citra": {
+    "train": {
+      "Organik": 591,
+      "Anorganik": 2386
+    },
+    "val": {
+      "Organik": 127,
+      "Anorganik": 512
+    },
+    "test": {
+      "Organik": 129,
+      "Anorganik": 512
+    }
+  },
+  "test_loss": 0.022322988137602806,
+  "test_accuracy": 0.9859594106674194,
+  "test_precision": 0.9851656579522057,
+  "test_recall": 0.9709150920542635,
+  "test_f1_macro": 0.9778402608926122,
+  "test_f1_weighted": 0.9858548098016986,
+  "classification_report": {
+    "Anorganik": {
+      "precision": 0.9864603481624759,
+      "recall": 0.99609375,
+      "f1-score": 0.9912536443148688,
+      "support": 512.0
+    },
+    "Organik": {
+      "precision": 0.9838709677419355,
+      "recall": 0.9457364341085271,
+      "f1-score": 0.9644268774703557,
+      "support": 129.0
+    },
+    "accuracy": 0.9859594383775351,
+    "macro avg": {
+      "precision": 0.9851656579522057,
+      "recall": 0.9709150920542635,
+      "f1-score": 0.9778402608926122,
+      "support": 641.0
+    },
+    "weighted avg": {
+      "precision": 0.9859392404023358,
+      "recall": 0.9859594383775351,
+      "f1-score": 0.9858548098016986,
+      "support": 641.0
+    }
+  },
+  "confusion_matrix": {
+    "Anorganik": [
+      510,
+      2
+    ],
+    "Organik": [
+      7,
+      122
+    ]
+  },
+  "waktu_inferensi_per_citra_detik": 0.3585570331845328,
+  "total_citra_test": 641
+}

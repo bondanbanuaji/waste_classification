@@ -1,0 +1,67 @@
+{
+  "dataset_root": "D:\\STT Wastukancana\\SEMESTER 7\\PEMROSESAN CITRA DIGITAL\\TUGAS\\Kelompok\\waste_classification\\dataset\\raw\\realwaste-main\\RealWaste",
+  "total_files": 4752,
+  "image_files": 4752,
+  "open_ok": 4752,
+  "broken_images": 0,
+  "non_image_files": 0,
+  "format_counts": {
+    "JPEG": 4752
+  },
+  "extension_counts": {
+    ".jpg": 4752
+  },
+  "dimension_stats": {
+    "min_width": 524,
+    "max_width": 524,
+    "min_height": 524,
+    "max_height": 524,
+    "mean_width": 524.0,
+    "mean_height": 524.0,
+    "n_distinct_sizes": 1
+  },
+  "mode_counts": {
+    "RGB": 4752
+  },
+  "channel_counts": {
+    "3": 4752
+  },
+  "file_size_stats": {
+    "min_bytes": 48835,
+    "max_bytes": 248649,
+    "mean_bytes": 144846.0,
+    "median_bytes": 136988.0,
+    "total_bytes": 688308374
+  },
+  "subcategory_counts": {
+    "Plastic": 921,
+    "Metal": 790,
+    "Paper": 500,
+    "Miscellaneous Trash": 495,
+    "Cardboard": 461,
+    "Vegetation": 436,
+    "Glass": 420,
+    "Food Organics": 411,
+    "Textile Trash": 318
+  },
+  "main_class_counts": {
+    "Anorganik": 3410,
+    "Organik": 847
+  },
+  "excluded_counts": {
+    "Miscellaneous Trash": 495
+  },
+  "class_mapping": {
+    "Food Organics": "Organik",
+    "Vegetation": "Organik",
+    "Cardboard": "Anorganik",
+    "Glass": "Anorganik",
+    "Metal": "Anorganik",
+    "Paper": "Anorganik",
+    "Plastic": "Anorganik",
+    "Textile Trash": "Anorganik"
+  },
+  "excluded_categories": {
+    "Miscellaneous Trash": "Kategori ambigu — tidak dipetakan ke organik/anorganik"
+  }
+}

@@ -1,0 +1,131 @@
+==============================================================================
+METADATA DOKUMEN
+==============================================================================
+     title: 
+    author: Muhammad Rafi
+   subject: 
+  keywords: 
+  comments: 
+  category: 
+
+==============================================================================
+ISI DOKUMEN (urutan blok)
+==============================================================================
+[Normal] SISTEM KLASIFIKASI SAMPAH ORGANIK DAN ANORGANIK BERBASIS PENGOLAHAN CITRA DIGITAL
+[Normal] disusun oleh :
+[TABLE 1] rows=3 cols=4
+    R0: Nama Mahasiswa 1 | NIM | Ketua | Pagi / Malam A/B
+    R1: Nama Mahasiswa 2 | NIM | Anggota | Pagi / Malam A/B
+    R2: Nama Mahasiswa 3 | NIM | Anggota | Pagi / Malam A/B
+[Normal] PROGRAM STUDI TEKNIK INFORMATIKA
+[Normal] SEKOLAH TINGGI TEKNOLOGI WASTUKANCANA
+[Normal] PURWAKARTA
+[Normal] 2023
+[Normal] DAFTAR ISI
+[Normal] DAFTAR ISI	i
+[Normal] DAFTAR TABEL	ii
+[Normal] DAFTAR GAMBAR	iii
+[Normal] I.	Business Understanding	1
+[Normal] II.	Data Understanding	6
+[Normal] III.	Data Preparation	7
+[Normal] IV.	Modeling	7
+[Normal] V.	Evaluation	7
+[Normal] VI.	Deployment	7
+[Normal] DAFTAR TABEL
+[Normal] Tabel 1 Pengguna sistem dan manfaatnya.	4
+[Normal] DAFTAR GAMBAR
+[Normal] Gambar 1 Melon sehat.	7
+[Normal] Business Understanding
+[Normal] Latar Belakang Masalah
+[Normal] Sampah masih menjadi salah satu permasalahan lingkungan utama di Indonesia. Sistem Informasi Pengelolaan Sampah Nasional (SIPSN) Kementerian Lingkungan Hidup mencatat timbulan sampah nasional mencapai 43,2 juta ton pada 2023 dan sekitar 33 juta ton pada 2024. Angka pada 2024 tidak sepenuhnya menggambarkan berkurangnya sampah, karena data SIPSN bersifat self-reported dan jumlah kabupaten/kota yang melaporkan berubah setiap tahun. Dari sekitar 33 juta ton tersebut, sekitar 40,2 persen atau 13,59 juta ton sampah belum terkelola dengan baik. Kondisi ini menunjukkan bahwa persoalan utama bukan hanya besarnya volume sampah, tetapi juga lemahnya proses pemilahan dan pengolahan sejak dari sumber.
+[Normal] Secara komposisi, sampah nasional didominasi oleh sisa makanan sebesar 40,77 persen, diikuti plastik 20,52 persen, kayu atau ranting 13,13 persen, kertas atau karton 11,4 persen, logam 3,11 persen, kain 2,51 persen, dan kaca 2,39 persen. Apabila dikelompokkan ke dalam dua kategori besar, sekitar 54 persen sampah merupakan sampah organik (sisa makanan serta kayu dan ranting) dan sekitar 42 persen merupakan sampah anorganik (plastik, kertas, logam, kain, karet, dan kaca). Dengan demikian, mayoritas persoalan pemilahan pada dasarnya dapat direduksi menjadi persoalan membedakan sampah organik dan anorganik.
+[Normal] Persoalan tersebut diperkuat oleh rendahnya perilaku pemilahan di tingkat rumah tangga. Data Badan Pusat Statistik (BPS) tahun 2025 menunjukkan bahwa 83,75 persen rumah tangga di Indonesia belum melakukan pemilahan sampah sama sekali, dan hanya 16,25 persen yang telah memilah, baik ke dalam dua maupun tiga jenis. Survei terhadap 1.000 responden pada 2024 menemukan bahwa alasan utama masyarakat tidak memilah bukanlah ketidaktahuan, melainkan rasa merepotkan (55,1 persen), diikuti keterbatasan waktu (11,5 persen), sedangkan hanya sekitar 3 persen yang mengaku tidak tahu cara mengelompokkan sampah. Temuan ini menunjukkan bahwa solusi yang hanya menambah imbauan atau edukasi tidak cukup, karena hambatan utama bersifat praktis, yaitu proses memilah dianggap menambah beban pekerjaan rumah tangga.
+[Normal] Karena pemilahan di sumber rendah, sampah bercampur dan berakhir di tempat pemrosesan akhir (TPA). Pada 2025 tercatat 343 TPA masih menggunakan sistem open dumping dan 246 di antaranya telah ditutup atau direvitalisasi. Sekitar 12,37 juta ton sampah per tahun masih ditumpuk di TPA open dumping. Beberapa TPA bahkan mengalami kelebihan kapasitas ekstrem, seperti TPA Sarimukti di Jawa Barat yang mencapai 1.298,87 persen dari kapasitas idealnya, sementara TPA Piyungan di DI Yogyakarta ditutup pada Maret 2024 karena melebihi kapasitas. Kondisi ini memperpendek umur TPA, memperbesar risiko pencemaran tanah, air, dan udara, serta menghilangkan potensi ekonomi dari material yang seharusnya masih dapat didaur ulang.
+[Normal] Dampak ekonominya juga signifikan. Kajian Bappenas bersama Waste4Change dan WRI Indonesia memperkirakan food loss and waste di Indonesia mencapai 23 sampai 48 juta ton per tahun dengan potensi kerugian Rp213 sampai Rp551 triliun per tahun, atau setara 4 sampai 5 persen PDB, serta menyumbang sekitar 7,29 persen emisi gas rumah kaca nasional. Di sisi lain, biaya pengolahan sampah tidak murah, yaitu sekitar USD 100 per ton. Oleh karena itu, setiap perbaikan kecil pada proses pemilahan di hulu berpotensi memberikan penghematan yang besar di hilir.
+[Normal] Pemilahan manual yang selama ini dilakukan memiliki keterbatasan karena lambat, tidak konsisten antar petugas, membutuhkan banyak tenaga, dan berisiko bagi kesehatan. Di sisi lain, infrastruktur pemilahan berbasis masyarakat sudah tersedia, antara lain 20.587 unit bank sampah pada 2024 yang naik 20,23 persen dari tahun sebelumnya, serta 833 unit TPS3R yang dibangun pada 2020 sampai 2024. Artinya, persoalannya bukan kekurangan lembaga, melainkan kebutuhan alat bantu yang dapat mempercepat dan menstandarkan keputusan pemilahan. Perkembangan pengolahan citra digital dan pembelajaran mesin memungkinkan kamera berbiaya rendah digunakan untuk mengenali jenis sampah secara otomatis, sehingga keputusan pemilahan dapat dilakukan lebih cepat dan konsisten.
+[Normal] Kebutuhan tersebut semakin mendesak karena pemerintah menargetkan pengurangan sampah sebesar 30 persen dan penanganan 70 persen pada 2025, serta pengelolaan sampah 100 persen pada 2029. Tanpa dukungan teknologi di titik pemilahan, target tersebut sulit dicapai. Berdasarkan uraian di atas, diperlukan sebuah sistem klasifikasi citra yang mampu membedakan sampah organik dan anorganik secara otomatis, cepat, dan mudah digunakan, sehingga dapat membantu rumah tangga, bank sampah, dan TPS3R dalam melakukan pemilahan sejak dari sumber.
+[Normal] Tujuan
+[Normal] Tujuan yang ingin dicapai dalam project ini adalah sebagai berikut:
+[Normal] 1.	Membangun model klasifikasi citra yang mampu membedakan sampah organik dan anorganik.
+[Normal] 2.	Mencapai performa model dengan akurasi minimal 85 sampai 90 persen serta precision, recall, dan F1-score yang seimbang pada kedua kelas.
+[Normal] 3.	Menghasilkan waktu inferensi kurang dari satu detik per citra agar layak digunakan secara praktis.
+[Normal] 4.	Membangun prototipe antarmuka sederhana, baik melalui unggah foto maupun kamera, yang menampilkan kelas hasil klasifikasi, nilai probabilitas, dan saran penanganan.
+[Normal] 5.	Menganalisis pengaruh tahapan preprocessing dan augmentasi data terhadap performa model.
+[Normal] 6.	Menyusun rekomendasi penerapan sistem pada bank sampah atau TPS3R.
+[Normal] Solusi
+[Normal] Solusi yang ditawarkan adalah sistem klasifikasi citra sampah berbasis pengolahan citra digital dan convolutional neural network (CNN). Sistem menerima masukan berupa citra sampah, melakukan preprocessing, kemudian mengklasifikasikan citra ke dalam dua kelas, yaitu organik dan anorganik. Hasil klasifikasi disertai nilai probabilitas dan saran penanganan, misalnya dijadikan kompos untuk sampah organik atau disetorkan ke bank sampah untuk sampah anorganik.
+[Normal] Sistem terdiri atas tiga komponen utama. Pertama, akuisisi citra melalui kamera ponsel atau kamera sederhana. Kedua, model klasifikasi yang dibangun menggunakan pendekatan transfer learning, misalnya MobileNetV2 atau EfficientNet, agar dapat berjalan pada perangkat dengan sumber daya terbatas. Ketiga, antarmuka pengguna yang menampilkan hasil klasifikasi secara langsung. Sebagai pembanding, digunakan metode ekstraksi fitur warna, tekstur, dan bentuk yang dikombinasikan dengan pengklasifikasi SVM untuk melihat apakah pendekatan CNN memberikan hasil yang lebih baik.
+[Normal] Pada tahap awal, sistem dibatasi pada dua kelas, yaitu organik dan anorganik. Pembatasan ini dipilih karena kedua kategori tersebut mencakup sekitar 96 persen komposisi sampah nasional, sehingga satu model biner sudah menyentuh hampir seluruh persoalan pemilahan. Setelah model terbukti bekerja dengan baik, pengembangan dapat dilanjutkan ke subkategori yang lebih rinci, seperti plastik, kertas, logam, kaca, dan sisa makanan.
+[Normal] Alur kerja sistem dirancang sederhana agar dapat digunakan oleh pengguna awam. Pengguna memotret sampah, sistem melakukan resize dan normalisasi citra, model melakukan inferensi, lalu hasil berupa kelas, probabilitas, dan rekomendasi penanganan ditampilkan. Rencana pengembangan dilakukan dalam tiga fase, yaitu fase pertama klasifikasi dua kelas, fase kedua penambahan subkategori, dan fase ketiga integrasi dengan tempat sampah pintar atau sistem informasi bank sampah dan TPS3R.
+[Normal] Nilai tambah solusi ini adalah biaya yang murah karena memanfaatkan kamera yang sudah tersedia, proses yang cepat, hasil yang konsisten, serta dapat digunakan tanpa pelatihan khusus. Dengan demikian, sistem ini tidak menggantikan petugas pemilahan, tetapi berperan sebagai alat bantu keputusan yang mengurangi beban dan meningkatkan konsistensi pemilahan.
+[Normal] Pengguna
+[Normal] Pihak-pihak yang akan menggunakan atau mendapatkan manfaat dari sistem ini adalah sebagai berikut.
+[Normal] Tabel 1 Pengguna sistem dan manfaatnya.
+[TABLE 2] rows=7 cols=3
+    R0: Pengguna | Peran | Manfaat
+    R1: Rumah tangga | Pengguna utama di titik sumber sampah | Mendapat panduan pemilahan secara cepat sehingga mengurangi kebingungan dan meningkatkan konsistensi pemilahan.
+    R2: Pengelola bank sampah dan TPS3R | Pengguna operasional | Mempercepat proses sortir, menstandarkan hasil pemilahan, dan meningkatkan kualitas material yang diterima.
+    R3: Petugas kebersihan dan pemulung | Pengguna lapangan | Mengurangi beban sortir manual serta menurunkan risiko kesehatan dan kecelakaan kerja.
+    R4: Dinas Lingkungan Hidup | Pengguna institusional | Memperoleh data pemilahan yang lebih rapi untuk perencanaan kebijakan dan pelaporan kinerja.
+    R5: Industri daur ulang dan pengomposan | Penerima manfaat tidak langsung | Memperoleh bahan baku yang lebih bersih dan konsisten sehingga nilai ekonominya meningkat.
+    R6: Mahasiswa dan peneliti | Pengguna akademik | Menjadi referensi pengembangan pengolahan citra dan pembelajaran mesin untuk pengelolaan sampah.
+[Normal] Data Understanding
+[Normal] Sumber Data
+[Normal] Jelaskan sumber data yang digunakan dalam project. Tuliskan Link dan Screen Shot halaman / sumber data.
+[Normal] Sebutkan juga sumber kode / source code (linknya).
+[Normal] Deskripsi Data
+[Normal] Berikan penjelasan mengenai data yang digunakan seperti, format data, ukuran data, ukuran channel, jumlah data secara keseluruhan dan setiap kelas.
+[Normal] Explore Data
+[Normal] Tampilkan visualisasi data untuk setiap kelas (jika Supervised Learning)
+[Normal] Kualitas Data
+[Normal] Bagaimana kualitas data yang digunakan menurut anda.
+[Normal] Gambar 1 Melon sehat.
+[Normal] Data Preparation
+[Normal] Pemilihan Data
+[Normal] Jelaskan pemilihan dataset citra yang sesuai untuk project.
+[Normal] Data Preprocessing
+[Normal] Jelaskan tahapan preprocessing data yang dilakukan, seperti penghapusan noise, peningkatan kontras, normalisasi intensitas, pengubahan format citra, resize citra, dan lain sebagainya.
+[Normal] Data Issue
+[Normal] Jelaskan apakah terdapat isu dalam data, seperti citra yang hilang, buram, dan sebagainya.
+[Normal] Modeling
+[Normal] Algoritma / Teknik Yang Digunakan
+[Normal] Proses Pembagian Dataset
+[Normal] Proses Pelatihan Model
+[Normal] Validasi
+[Normal] Evaluation
+[Normal] Jelaskan hasil evaluasi yang diperoleh model.
+[Normal] Deployment
+[Normal] Jelaskan penerapan project dalam dunia nyata.
+[Normal] Sumber Referensi
+[Normal] 1.	Kementerian Lingkungan Hidup. Sistem Informasi Pengelolaan Sampah Nasional (SIPSN): Komposisi Sampah. https://sampahnasional.kemenlh.go.id/portal-indikatif/data/komposisi-sampah
+[Normal] 2.	Kementerian Lingkungan Hidup. Sistem Informasi Pengelolaan Sampah Nasional (SIPSN): Timbulan Sampah. https://sampahnasional.kemenlh.go.id/portal-indikatif/data/timbulan-sampah
+[Normal] 3.	Antara. Menteri LH sebut sisa makanan masih jadi jenis timbulan sampah terbesar (2025). https://megapolitan.antaranews.com/berita/373321/menteri-lh-sebut-sisa-makanan-masih-jadi-jenis-timbulan-sampah-terbesar
+[Normal] 4.	GoodStats. Komposisi Sampah Nasional 2025, Didominasi Sisa Makanan (2026). https://data.goodstats.id/statistic/komposisi-sampah-nasional-2025-didominasi-sisa-makanan-pgp9R
+[Normal] 5.	Badan Pusat Statistik. Statistik Kesejahteraan Rakyat 2025. https://www.bps.go.id/id/publication/2025/10/10/b37dd4fb6b1727f8cf3c0271/statistik-kesejahteraan-rakyat-2025.html
+[Normal] 6.	GoodStats. 83% Rumah Tangga Belum Lakukan Pemilahan, Apa Kabar Sampah Indonesia? (2025). https://goodstats.id/article/83-rumah-tangga-belum-lakukan-pemilahan-apa-kabar-sampah-indonesia-1mZSv
+[Normal] 7.	Jurnal Kebijakan Pemerintahan IPDN. Pengelolaan Sampah Nasional dan Capaian Pengelolaan (2024). https://ejournal.ipdn.ac.id/JKP/article/download/5752/2361
+[Normal] 8.	Kompas. Setahun Prabowo-Gibran: Capaian di Bidang Sampah, Catatan di Keadilan Ekologis (2025). https://www.kompas.id/artikel/satu-tahun-prabowo-gibran-fokus-penanganan-sampah-tetapi-mengesampingkan-keadilan-ekologis
+[Normal] 9.	KPBU Indonesia. Indonesia Darurat Sampah, TPA Overcapacity hingga 1200% (2025). https://www.ahlikpbuindonesia.or.id/berita-dan-kegiatan/indonesia-darurat-sampah-tpa-overcapacity-hingga-1200-perlu-reformasi-model-kelembagaan-pengelolaan-sampah
+[Normal] 10.	P-TALI. Realita Volume Sampah Harian di Tempat Pembuangan Akhir (TPA) di Indonesia (2025). https://ptali.org/realita-volume-sampah-harian-di-tempat-pembuangan-akhir-tpa-di-indonesia
+[Normal] 11.	Bappenas, Waste4Change, dan WRI Indonesia. Kajian Food Loss and Waste di Indonesia (2021). https://wri-indonesia.org/id/berita/audiensi-pedoman-perhitungan-food-loss-pada-petani-and-food-waste-pada-ritel-untuk-atasi
+[Normal] 12.	IESR. Mengatasi Krisis Persampahan di Bali: Kurangi Sampah dari Sumbernya dan Pengembangan Infrastruktur Pengelolaan Sampah (2025). https://iesr.or.id/mengatasi-krisis-persampahan-di-bali-kurangi-sampah-dari-sumbernya-dan-pengembangan-infrastruktur-pengelolaan-sampah/
+[Normal] 13.	Dataindonesia.id. Data Jumlah Bank Sampah dan Nasabahnya 6 Tahun Terakhir hingga 2024. https://dataindonesia.id/varia/detail/data-jumlah-bank-sampah-dan-nasabahnya-6-tahun-terakhir-hingga-2024
+[Normal] 14.	Antara. Indonesia miliki 27 ribu bank sampah (2024). https://www.antaranews.com/foto/4163334/indonesia-miliki-27-ribu-bank-sampah
+[Normal] 15.	Kementerian Pekerjaan Umum. Kementerian PU Terus Dorong Capaian Infrastruktur Sanitasi dan Pengelolaan Sampah di Indonesia (2025). https://sahabat.pu.go.id/eppid/berita/detail/kementerian-pu-terus-dorong-capaian-infrastruktur-sanitasi-dan-pengelolaan-sampah-di-indonesia
+[Normal] 16.	Peraturan Presiden Nomor 97 Tahun 2017 tentang Kebijakan dan Strategi Nasional Pengelolaan Sampah Rumah Tangga dan Sampah Sejenis Sampah Rumah Tangga. https://peraturan.bpk.go.id/Download/63711/Perpres%20Nomor%2097%20Tahun%202017%20-%20Lampiran%20II.pdf
+[Normal] 17.	Kementerian Lingkungan Hidup. Menteri Hanif Resmikan Fasilitas Pengolahan Sampah Terpadu Refuse-Derived Fuel, Kurangi Ketergantungan pada TPA (2025). https://kemenlh.go.id/news/detail/menteri-hanif-resmikan-fasilitas-pengolahan-sampah-terpadu-refuse-derived-fuel-kurangi-ketergantungan-pada-tpa
+
+==============================================================================
+RINGKASAN: paragraf=166, tabel=2
+==============================================================================
+Inline shapes (gambar): 2
+
+==============================================================================
+SECTIONS / FORMAT HALAMAN
+==============================================================================
+Section 0: page=(7560310, 10692130) margins L914400 R914400 T914400 B914400
+Section 1: page=(7560310, 10692130) margins L1440180 R1080135 T1080135 B1080135
+Section 2: page=(7560310, 10692130) margins L914400 R914400 T914400 B914400
+
+GAYA YANG DIPAKAI:
+  - Normal

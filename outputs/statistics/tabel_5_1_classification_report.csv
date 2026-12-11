@@ -1,0 +1,5 @@
+Kelas,Precision,Recall,F1-Score,Support
+Anorganik,0.9865,0.9961,0.9913,512
+Organik,0.9839,0.9457,0.9644,129
+Macro avg,0.9852,0.9709,0.9778,641
+Weighted avg,0.9859,0.986,0.9859,641

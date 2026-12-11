@@ -1,0 +1,36 @@
+{
+  "ratios_target": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "ratios_actual_percent": {
+    "train": 69.93,
+    "val": 15.01,
+    "test": 15.06
+  },
+  "counts_by_split_class": {
+    "train": {
+      "Organik": 591,
+      "Anorganik": 2386
+    },
+    "val": {
+      "Organik": 127,
+      "Anorganik": 512
+    },
+    "test": {
+      "Organik": 129,
+      "Anorganik": 512
+    }
+  },
+  "total": 4257,
+  "overlap_train_val": 0,
+  "overlap_train_test": 0,
+  "overlap_val_test": 0,
+  "near_dup_groups_total": 4212,
+  "near_dup_groups_multi_file": 33,
+  "near_dup_groups_crossing_subsets": 0,
+  "near_dup_groups_cross_class": 3,
+  "random_state": 42,
+  "method": "Stratified group split dua tahap: alokasi grup near-duplicate per kelas (greedy terhadap defisit target) lalu seluruh file grup mengikuti subsetnya"
+}

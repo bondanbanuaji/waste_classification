@@ -1,0 +1,74 @@
+====================================================================================================
+ANALISIS FORMAT PARAGRAF
+====================================================================================================
+#  0 | style=Normal     align=CENTER (1)   size=[14.0] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: SISTEM KLASIFIKASI SAMPAH ORGANIK DAN ANORGANIK BERBASIS PENGOLAHAN CI
+#  7 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: disusun oleh :
+# 28 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: PROGRAM STUDI TEKNIK INFORMATIKA
+# 29 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: SEKOLAH TINGGI TEKNOLOGI WASTUKANCANA
+# 30 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: PURWAKARTA
+# 31 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: 2023
+# 32 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: DAFTAR ISI
+# 47 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: DAFTAR TABEL
+# 53 | style=Normal     align=CENTER (1)   size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: DAFTAR GAMBAR
+# 61 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Business Understanding
+# 62 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Latar Belakang Masalah
+# 70 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Tujuan
+# 78 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Solusi
+# 84 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Pengguna
+# 88 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Data Understanding
+# 89 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Sumber Data
+# 92 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Deskripsi Data
+# 94 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Explore Data
+# 96 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Kualitas Data
+#103 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Data Preparation
+#104 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Pemilihan Data
+#106 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Data Preprocessing
+#108 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Data Issue
+#110 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Modeling
+#111 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Algoritma / Teknik Yang Digunakan
+#112 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Proses Pembagian Dataset
+#113 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Proses Pelatihan Model
+#114 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Validasi
+#115 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Evaluation
+#117 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=['000000']
+      TEXT: Deployment
+#147 | style=Normal     align=None         size=[None] bold=[True] font=['Times New Roman'] color=[None]
+      TEXT: Sumber Referensi
+
+====================================================================================================
+RINGKASAN UKURAN FONT YANG DIPAKAI
+====================================================================================================
+  14.0 pt : 1 run
+  10.5 pt : 240 run
+
+FONT:
+  Times New Roman: 2035 run

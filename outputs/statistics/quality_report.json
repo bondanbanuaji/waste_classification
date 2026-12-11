@@ -1,0 +1,27 @@
+{
+  "total_images_checked": 4752,
+  "broken_images": 0,
+  "blurry_images": 1,
+  "blur_threshold": 100.0,
+  "low_resolution_images": 0,
+  "low_res_threshold": 224,
+  "exact_duplicate_groups": 0,
+  "exact_duplicate_files": 0,
+  "near_duplicate_groups": 45,
+  "near_duplicate_files": 103,
+  "class_counts": {
+    "Anorganik": 3410,
+    "Organik": 847
+  },
+  "imbalance_ratio": 4.03,
+  "lighting_stats": {
+    "mean": 156.62,
+    "std": 10.37,
+    "min": 109.61,
+    "max": 186.67,
+    "p5": 138.61,
+    "p95": 171.82
+  },
+  "very_dark_images": 0,
+  "very_bright_images": 0
+}

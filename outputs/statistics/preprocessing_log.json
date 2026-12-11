@@ -1,0 +1,20 @@
+{
+  "target_size": [
+    224,
+    224
+  ],
+  "resize_method": "BILINEAR + letterbox (jaga rasio aspek)",
+  "color_conversion": "ke RGB (komposit transparan ke latar putih)",
+  "normalization": "MobileNetV2 preprocess_input: skala piksel ke rentang [-1, 1]",
+  "normalization_note": "Normalisasi TIDAK disimpan pada file (menghindari normalisasi ganda); akan diterapkan pada pipeline training melalui preprocess_input MobileNetV2.",
+  "counts": {
+    "Organik": 847,
+    "Anorganik": 3410
+  },
+  "mode_before": {
+    "RGB": 4257
+  },
+  "non_rgb_handled": 0,
+  "resized_non_square": 4257,
+  "errors": []
+}

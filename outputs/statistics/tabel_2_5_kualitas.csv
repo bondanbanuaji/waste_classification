@@ -1,0 +1,10 @@
+﻿Aspek Pemeriksaan,Metode,Hasil Aktual,Permasalahan,Dampak terhadap Model CNN
+File rusak / tidak terbuka,Dekode penuh PIL (im.load()),0 (semua file gambar valid terbuka),Tidak ditemukan,Tidak ada; seluruh citra dapat diproses
+Gambar buram,Variance Laplacian < 100.0,1 gambar,Ditemukan,Fitur tepi sulit diekstrak menurunkan akurasi
+Resolusi rendah,Sisi terpanjang < 224 px,0 gambar,Tidak ditemukan,Informasi hilang saat diresize ke 224×224
+Duplikat persis (exact),MD5 hash identik,"0 grup, 0 file",Tidak ditemukan,Data leakage bila tersebar antar subset
+Duplikat hampir (near),"Perceptual hash, selisih ≤ 6 bit","45 grup, 103 file",Ditemukan,Overfitting & metrik optimistis
+Ketidakseimbangan kelas,Rasio kelas mayoritas:minoritas,"{'Anorganik': 3410, 'Organik': 847} (rasio 4.03)",Ditemukan,Cenderung bias ke kelas mayoritas
+Variasi pencahayaan,Statistik kecerahan rata-rata (0-255),"mean=156.62, std=10.37, gelap(<40)=0, terang(>215)=0",Terbatas,Perlu augmentasi brightness agar model robust
+Ketidaksesuaian label,Pemeriksaan visual sampel per kelas (manual),Perlu verifikasi manual (lihat catatan),Belum dapat dipastikan otomatis,Noise label menurunkan batas performa
+Variasi latar belakang,Pemeriksaan visual sampel (manual),Perlu verifikasi manual (lihat catatan),Belum dapat dipastikan otomatis,Potensi bias latar belakang
