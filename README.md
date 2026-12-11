@@ -67,12 +67,13 @@ Aplikasi terbuka di <http://localhost:8501>.
    - **Repository:** `bondanbanuaji/waste_classification`
    - **Branch:** `main`
    - **Main file path:** `app/streamlit_app.py`
-3. Pada **Advanced settings**, pilih **Python 3.12**.
+3. **Advanced settings → Python version:** `3.12` (disarankan) atau `3.14` juga didukung.
 4. Klik **Deploy**.
 
 Catatan deploy:
 - Model dibaca dari `outputs/models/klasifikasi_sampah.keras` (sudah ada di repo).
-- Dependensi dipasang otomatis dari `requirements.txt` di root.
+- Dependensi dipasang otomatis dari `requirements.txt` di root. TensorFlow memakai **2.20.0** untuk Python ≤ 3.13 dan **2.22.0** untuk Python 3.14 (wheel `cp314`).
+- Bila aplikasi sudah terlanjur dibuat dengan Python 3.14, cukup **restart aplikasi** setelah update ini; tidak perlu hapus/redeploy.
 - Tombol **Contoh cepat** dinonaktifkan di Cloud karena folder `dataset/` tidak ikut terunggah; gunakan unggah berkas atau kamera.
 
 
