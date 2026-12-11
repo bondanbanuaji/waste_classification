@@ -40,8 +40,9 @@ outputs/
   statistics/         Metrik evaluasi & manifest dataset
   visualizations/     Gambar untuk laporan
   qa/                 Screenshot QA antarmuka
-requirements.txt      Dependensi pipeline data
-requirements_app.txt  Dependensi aplikasi Streamlit
+requirements.txt      Dependensi aplikasi Streamlit (dibaca Streamlit Cloud)
+requirements_app.txt  Alias lokal dari requirements.txt
+requirements_data.txt Dependensi pipeline data (tidak perlu untuk aplikasi)
 ```
 
 > **Dataset tidak disertakan** di repositori karena ukurannya besar (folder `dataset/` diabaikan `.gitignore`). Lihat `documentation/dataset_sources.md` untuk sumber data dan `scripts/` untuk pipeline unduh/persiapan.
@@ -53,11 +54,27 @@ Prasyarat: Python 3.12.
 ```bash
 python -m venv .venv
 # Windows
-.venv\Scripts\python.exe -m pip install -r requirements_app.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
 Aplikasi terbuka di <http://localhost:8501>.
+
+## Deploy ke Streamlit Community Cloud
+
+1. Buka <https://share.streamlit.io> → **Deploy an app** → **Paste GitHub URL**.
+2. Isi:
+   - **Repository:** `bondanbanuaji/waste_classification`
+   - **Branch:** `main`
+   - **Main file path:** `app/streamlit_app.py`
+3. Pada **Advanced settings**, pilih **Python 3.12**.
+4. Klik **Deploy**.
+
+Catatan deploy:
+- Model dibaca dari `outputs/models/klasifikasi_sampah.keras` (sudah ada di repo).
+- Dependensi dipasang otomatis dari `requirements.txt` di root.
+- Tombol **Contoh cepat** dinonaktifkan di Cloud karena folder `dataset/` tidak ikut terunggah; gunakan unggah berkas atau kamera.
+
 
 Model sudah tersedia di `outputs/models/klasifikasi_sampah.keras`, jadi aplikasi dapat langsung dijalankan tanpa training ulang. Citra contoh cepat membutuhkan `dataset/processed/test/`; bila tidak tersedia, gunakan unggah berkas atau kamera.
 

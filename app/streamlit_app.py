@@ -112,8 +112,19 @@ HIJAU_BGR = (0, 200, 0)       # warna kotak objek & indikator keyakinan baik
 ORANYE_BGR = (0, 160, 255)    # indikator keyakinan rendah
 
 
+def contoh_tersedia(kelas: str) -> list[Path]:
+    """Daftar citra contoh untuk satu kelas (kosong bila dataset tidak ada)."""
+    folder = TEST_DIR / kelas
+    if not folder.is_dir():
+        return []
+    return sorted(folder.glob("*.jpg"))
+
+
 def contoh_gambar(kelas: str):
-    file = sorted((TEST_DIR / kelas).glob("*.jpg"))[0]
+    daftar = contoh_tersedia(kelas)
+    if not daftar:
+        return None
+    file = daftar[0]
     return file.read_bytes(), file.name
 
 
@@ -195,8 +206,17 @@ def _ke_klasifikasi() -> None:
 
 
 def _pakai_contoh(kelas: str) -> None:
-    data, nama = contoh_gambar(kelas)
+    hasil = contoh_gambar(kelas)
+    if hasil is None:
+        st.session_state.contoh = None
+        st.session_state.pesan_contoh = (
+            f"Contoh {kelas} tidak tersedia di server ini. "
+            "Gunakan unggah berkas atau kamera."
+        )
+        return
+    data, nama = hasil
     st.session_state.contoh = {"data": data, "nama": nama}
+    st.session_state.pesan_contoh = None
     st.session_state.result = None
 
 
@@ -327,11 +347,32 @@ def render_klasifikasi() -> None:
                 if kamera is not None:
                     sumber, nama = kamera, "kamera"
             with tab3:
+                ada_organik = bool(contoh_tersedia("Organik"))
+                ada_anorganik = bool(contoh_tersedia("Anorganik"))
                 c1, c2 = st.columns(2)
                 with c1:
-                    st.button("Contoh Organik", width="stretch", on_click=_pakai_contoh, args=("Organik",))
+                    st.button(
+                        "Contoh Organik",
+                        width="stretch",
+                        on_click=_pakai_contoh,
+                        args=("Organik",),
+                        disabled=not ada_organik,
+                    )
                 with c2:
-                    st.button("Contoh Anorganik", width="stretch", on_click=_pakai_contoh, args=("Anorganik",))
+                    st.button(
+                        "Contoh Anorganik",
+                        width="stretch",
+                        on_click=_pakai_contoh,
+                        args=("Anorganik",),
+                        disabled=not ada_anorganik,
+                    )
+                if not (ada_organik and ada_anorganik):
+                    st.caption(
+                        "Contoh cepat tidak tersedia di server ini (dataset tidak disertakan). "
+                        "Gunakan unggah berkas atau kamera."
+                    )
+                if st.session_state.get("pesan_contoh"):
+                    st.warning(st.session_state.pesan_contoh)
                 if st.session_state.contoh:
                     sumber = st.session_state.contoh["data"]
                     nama = st.session_state.contoh["nama"]

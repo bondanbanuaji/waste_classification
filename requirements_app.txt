@@ -1,13 +1,4 @@
-# Dependensi aplikasi Streamlit (PRD v1.0)
-# Gunakan environment Python 3.12 yang sudah ada: .venv-train/
-#   uv pip install --python .venv-train/Scripts/python.exe -r requirements_app.txt
-# Catatan: requirements.txt di root dipakai pipeline data & TIDAK diubah.
+# Dependensi aplikasi Streamlit — alias dari requirements.txt
+# requirements.txt adalah berkas utama yang dibaca Streamlit Community Cloud.
 
-streamlit==1.68.0
-streamlit-webrtc==0.79.1
-av==19.0.2
-opencv-python-headless==5.1.0.95
-tensorflow==2.20.0
-numpy==2.5.5
-pillow==13.0.0
-pandas==3.1.2
+-r requirements.txt

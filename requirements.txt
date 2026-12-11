@@ -1,21 +1,18 @@
-# Requirements untuk proyek Data Understanding & Data Preparation
-# Klasifikasi Sampah Organik & Anorganik (CNN)
-# Dipakai pada Python 3.14 (versi terpasang di environment)
+# Dependensi aplikasi Streamlit
+# Berkas ini dibaca otomatis oleh Streamlit Community Cloud saat deploy.
+# Python yang didukung: 3.12 (pilih di Advanced settings saat deploy).
+# Lokal:  python -m pip install -r requirements.txt
+#        python -m streamlit run app/streamlit_app.py
 
-# --- Inti data & visualisasi ---
-pandas>=2.2
-numpy>=1.26
-matplotlib>=3.8
-seaborn>=0.13
-scikit-learn>=1.4
+streamlit==1.68.0
+tensorflow==2.20.0
+keras==3.16.0
+numpy==2.5.5
+pillow==13.0.0
+pandas==3.1.2
+opencv-python-headless==5.1.0.95
 
-# --- Pengolahan citra ---
-Pillow>=10.0
-opencv-python>=4.9
-ImageHash>=4.3
-
-# --- Dokumen & web ---
-python-docx>=1.1
-requests>=2.31
-beautifulsoup4>=4.12
-lxml>=5.0
+# Catatan:
+# - Kebutuhan pipeline data (matplotlib, seaborn, scikit-learn, dsb.)
+#   ada di requirements_data.txt dan tidak diperlukan untuk menjalankan aplikasi.
+# - streamlit-webrtc & av tidak dipakai lagi karena halaman Live Kamera dihapus.

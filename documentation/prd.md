@@ -216,7 +216,9 @@ waste_classification/
     utils/
       predict.py              # load model, preprocess, inferensi
       recommend.py            # saran penanganan + threshold confidence
-  requirements_app.txt        # streamlit, tensorflow==2.20.0, pillow, numpy
+  requirements.txt            # streamlit, tensorflow==2.20.0, pillow, numpy (dibaca Streamlit Cloud)
+  requirements_app.txt        # alias `-r requirements.txt`
+  requirements_data.txt       # dependensi pipeline data
   outputs/
     models/klasifikasi_sampah.keras
     statistics/evaluation_metrics.json
@@ -226,7 +228,7 @@ waste_classification/
 ```
 
 - Cara menjalankan: `streamlit run app/streamlit_app.py`
-- `requirements.txt` existing (**pipeline data**) tidak diubah; dependensi aplikasi diletakkan di `requirements_app.txt`.
+- `requirements.txt` adalah dependensi **aplikasi** (dibaca otomatis oleh Streamlit Community Cloud); dependensi **pipeline data** dipindah ke `requirements_data.txt`.
 - Environment training `.venv-train` (Python 3.12) dipakai ulang agar kompatibel dengan TensorFlow 2.20.
 - API Streamlit yang dipakai (terverifikasi dari dokumentasi resmi): `st.file_uploader` mengembalikan `UploadedFile` (subclass `io.BytesIO`), `st.camera_input` mengembalikan gambar dengan ukuran tergantung perangkat (tetak di-resize ke 224×224), dan `st.cache_resource` untuk memoization model dengan scope global default.
 
@@ -358,7 +360,7 @@ Keterbatasan yang wajib ditampilkan di UI: kotak adalah **estimasi** dari klasif
 |---|---|
 | `app/utils/live_camera.py` | `webrtc_streamer`, callback frame, overlay border & kotak, shared state |
 | `app/utils/detector.py` | `detect_primary_box` (GrabCut) + `detect_boxes` (sliding-window + NMS) |
-| `requirements_app.txt` | ditambah `streamlit-webrtc==0.79.1`, `av==19.0.2`, `opencv-python-headless==5.1.0.95` |
+| `requirements_app.txt` | alias `-r requirements.txt`; `streamlit-webrtc` & `av` tidak lagi dipakai (Live Kamera dihapus di v1.2) |
 | `scripts/test_app.py` | uji mapping, latency, saran, kotak objek, callback live |
 
 ### 19.6 Kriteria tambahan

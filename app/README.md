@@ -34,7 +34,7 @@ Catatan: UI mobile-first dengan tap target ≥ 44 px dan gambar responsif; font 
 ### Modul tambahan
 - `app/utils/live_camera.py` — WebRTC + callback overlay (tetap tersimpan, tidak dipakai di navigasi v1.2).
 - `app/utils/detector.py` — kotak objek (GrabCut) & sliding-window + NMS.
-- Dependensi tambahan ada di `requirements_app.txt`.
+- Dependensi aplikasi ada di `requirements.txt` (dibaca otomatis oleh Streamlit Community Cloud).
 
 Kotak yang ditampilkan adalah **estimasi area** dari klasifier + segmentasi latar, bukan bounding box deteksi objek presisi.
 
