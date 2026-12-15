@@ -47,7 +47,6 @@ ISI FOLDER
     01_Aplikasi_Streamlit.ipynb  (76 KB)
     02_Pipeline_Data.ipynb  (105 KB)
     03_Model_Training_Evaluasi.ipynb  (38 KB)
-    04_Pembangkitan_Laporan.ipynb  (88 KB)
     05_Dokumentasi.ipynb  (79 KB)
 
 [04_Template]
