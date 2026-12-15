@@ -30,7 +30,7 @@ from app.ui import inject_theme  # noqa: E402
 from app.ui import components as ui  # noqa: E402
 from app.utils.detector import detect_boxes, detect_primary_box  # noqa: E402
 from app.utils.predict import (  # noqa: E402
-    CLASS_NAMES, MODEL_PATH, load_model, predict, predict_blended, prepare_image,
+    CLASS_NAMES, MODEL_PATH, Prediction, load_model, predict, predict_blended, prepare_image,
 )
 from app.utils.recommend import CONFIDENCE_THRESHOLD, recommendation  # noqa: E402
 
@@ -57,6 +57,7 @@ st.set_page_config(
 for kunci, nilai in (
     ("result", None), ("contoh", None), ("gelap", False), ("halaman", "Beranda"),
     ("deteksi_tanda", None), ("deteksi_primary", None), ("deteksi_mentah", None),
+    ("koreksi", False),
 ):
     if kunci not in st.session_state:
         st.session_state[kunci] = nilai
@@ -174,7 +175,7 @@ def _gambar_teranotasi(gambar: Image.Image, primary, hasil=None) -> Image.Image:
         # yang ditampilkan. Label kelas muncul setelah tombol Klasifikasikan
         # ditekan, yaitu di panel "2 · Hasil analisis".
         if hasil is not None:
-            teks = f"Objek: {primary.label} {primary.confidence * 100:.0f}%"
+            teks = f"Objek: {hasil.label} {hasil.confidence * 100:.0f}%"
             skala = max(0.45, min(h, w) / 700)
             titik = (x1, max(18, y1 - 8))
             (lebar, tinggi), _ = cv2.getTextSize(teks, cv2.FONT_HERSHEY_SIMPLEX, skala, 1)
@@ -252,6 +253,7 @@ def _bersihkan() -> None:
     st.session_state.deteksi_tanda = None
     st.session_state.deteksi_primary = None
     st.session_state.deteksi_mentah = None
+    st.session_state.koreksi = False
 
 
 def _hapus_riwayat() -> None:
@@ -444,6 +446,7 @@ def render_klasifikasi() -> None:
                             krop = _krop_utama(sumber, mentah_k, primary_k)
                             hasil = predict_blended(get_model(), sumber, krop)
                         st.session_state.result = hasil
+                        st.session_state.koreksi = False
                         log_prediction(nama, hasil)
                     except Exception as exc:  # noqa: BLE001
                         st.error(f"Gagal memproses gambar: {exc}")
@@ -458,6 +461,27 @@ def render_klasifikasi() -> None:
                         width="stretch",
                     )
                 kartu_hasil(st.session_state.result)
+
+                # Model dilatih pada citra TPA; buah segar yang dipegang dekat
+                # kamera bisa di luar distribusi latihan. Koreksi manual dibuka
+                # supaya keputusan akhir tetap di pengguna/petugas.
+                st.caption("Koreksi manual bila hasil tidak sesuai kondisi nyata:")
+                k1, k2 = st.columns(2)
+                for kolom, kelas in ((k1, "Organik"), (k2, "Anorganik")):
+                    with kolom:
+                        if st.button(f"Ubah ke {kelas}", width="stretch"):
+                            prob = {n: (1.0 if n == kelas else 0.0) for n in CLASS_NAMES}
+                            st.session_state.result = Prediction(
+                                label=kelas,
+                                label_index=CLASS_NAMES.index(kelas),
+                                confidence=1.0,
+                                probabilities=prob,
+                                inference_seconds=0.0,
+                            )
+                            st.session_state.koreksi = True
+                            st.rerun()
+                if st.session_state.get("koreksi"):
+                    st.info("Hasil telah dikoreksi manual oleh pemateri.")
             else:
                 ui.empty_state("Tekan Klasifikasikan untuk melihat hasil.", "🔎")
 
