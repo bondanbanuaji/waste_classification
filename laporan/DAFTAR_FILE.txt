@@ -15,6 +15,8 @@ SUSUNAN FOLDER
 
 03_Source_Code/
     Arsip kode sumber project, dipisah per fungsi (lihat isi zip).
+    Panduan_Penjelasan_Source_Code.pdf = buku saku jawaban kalau dosen
+    menanyakan bagian kode tertentu (5 halaman).
 
 04_Template/
     Template laporan PCD sebagai acuan format.
@@ -36,7 +38,9 @@ ISI FOLDER
     Presentasi_Klasifikasi_Sampah_Organik_Anorganik.pptx  (1.95 MB)
 
 [03_Source_Code]
-    Kode_Sumber_Waste_Classification.zip  (116 KB)
+    Kode_Sumber_Waste_Classification.zip  (117 KB)
+    Panduan_Penjelasan_Source_Code.docx  (50 KB)
+    Panduan_Penjelasan_Source_Code.pdf  (224 KB)
 
 [04_Template]
     Template Laporan Project PCD.docx  (167 KB)
