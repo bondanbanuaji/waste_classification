@@ -17,6 +17,8 @@ SUSUNAN FOLDER
     Arsip kode sumber project, dipisah per fungsi (lihat isi zip).
     Panduan_Penjelasan_Source_Code.pdf = buku saku jawaban kalau dosen
     menanyakan bagian kode tertentu (5 halaman).
+    00..05_*.ipynb = versi notebook dari seluruh kode, tiap file diawali
+    sel markdown '[FILE]' + '[FUNGSI]' sebagai tag penjelas.
 
 04_Template/
     Template laporan PCD sebagai acuan format.
@@ -41,6 +43,12 @@ ISI FOLDER
     Kode_Sumber_Waste_Classification.zip  (117 KB)
     Panduan_Penjelasan_Source_Code.docx  (50 KB)
     Panduan_Penjelasan_Source_Code.pdf  (224 KB)
+    00_Panduan_Utama.ipynb  (4 KB)
+    01_Aplikasi_Streamlit.ipynb  (76 KB)
+    02_Pipeline_Data.ipynb  (105 KB)
+    03_Model_Training_Evaluasi.ipynb  (38 KB)
+    04_Pembangkitan_Laporan.ipynb  (88 KB)
+    05_Dokumentasi.ipynb  (79 KB)
 
 [04_Template]
     Template Laporan Project PCD.docx  (167 KB)
