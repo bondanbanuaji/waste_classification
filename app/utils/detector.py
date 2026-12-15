@@ -15,7 +15,7 @@ from PIL import Image
 
 from app.utils.predict import predict
 
-BOX_THRESHOLD = 0.90     # lebih ketat dari ambang indikator (0,60)
+BOX_THRESHOLD = 0.78     # cukup yakin untuk kotak, tapi tetap lebih ketat dari ambang UI (0,60)
 MIN_STD = 12.0           # lewati crop polos (latar seragam)
 MAX_BOXES = 8
 
@@ -38,7 +38,7 @@ def _iou(a: Box, b: Box) -> float:
     return inter / area if area else 0.0
 
 
-def detect_primary_box(frame_bgr: np.ndarray, model, *, threshold: float = 0.85):
+def detect_primary_box(frame_bgr: np.ndarray, model, *, threshold: float = 0.72):
     """Kotak objek utama dengan GrabCut pada crop tengah, lalu klasifikasi isinya.
 
     Lebih menyerupai bounding box objek daripada sliding-window, tetapi tetap
@@ -69,7 +69,13 @@ def detect_primary_box(frame_bgr: np.ndarray, model, *, threshold: float = 0.85)
         return None
     obj = crop[by1:by2, bx1:bx2]
     hasil = predict(model, Image.fromarray(cv2.cvtColor(obj, cv2.COLOR_BGR2RGB)))
+
+    # Fallback untuk objek yang GrabCut-Nya kurang bersih (misal buah/bahan
+    # organik dengan warna mirip latar): coba klasifikasi crop tengah utuh.
     if hasil.confidence < threshold:
+        hasil_crop = predict(model, Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
+        if hasil_crop.confidence >= threshold:
+            return Box(x0, y0, s, s, hasil_crop.label, hasil_crop.confidence)
         return None
     return Box(x0 + bx1, y0 + by1, bx2 - bx1, by2 - by1, hasil.label, hasil.confidence)
 

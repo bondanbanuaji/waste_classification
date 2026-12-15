@@ -30,7 +30,7 @@ from app.ui import inject_theme  # noqa: E402
 from app.ui import components as ui  # noqa: E402
 from app.utils.detector import detect_boxes, detect_primary_box  # noqa: E402
 from app.utils.predict import (  # noqa: E402
-    CLASS_NAMES, MODEL_PATH, load_model, predict, prepare_image,
+    CLASS_NAMES, MODEL_PATH, load_model, predict, predict_blended, prepare_image,
 )
 from app.utils.recommend import CONFIDENCE_THRESHOLD, recommendation  # noqa: E402
 
@@ -170,15 +170,41 @@ def _gambar_teranotasi(gambar: Image.Image, primary, hasil=None) -> Image.Image:
         x1, y1 = primary.x, primary.y
         x2, y2 = primary.x + primary.w, primary.y + primary.h
         cv2.rectangle(bgr, (x1, y1), (x2, y2), HIJAU_BGR, tebal)
-        teks = f"Objek: {primary.label} {primary.confidence * 100:.0f}%"
-        skala = max(0.45, min(h, w) / 700)
-        titik = (x1, max(18, y1 - 8))
-        (lebar, tinggi), _ = cv2.getTextSize(teks, cv2.FONT_HERSHEY_SIMPLEX, skala, 1)
-        cv2.rectangle(bgr, (titik[0], titik[1] - tinggi - 4),
-                      (titik[0] + lebar + 6, titik[1] + 4), HIJAU_BGR, -1)
-        cv2.putText(bgr, teks, (titik[0] + 3, titik[1]),
-                    cv2.FONT_HERSHEY_SIMPLEX, skala, (255, 255, 255), 1, cv2.LINE_AA)
+        # Saat citra baru dipilih (belum diklasifikasikan) hanya kotak hijau
+        # yang ditampilkan. Label kelas muncul setelah tombol Klasifikasikan
+        # ditekan, yaitu di panel "2 · Hasil analisis".
+        if hasil is not None:
+            teks = f"Objek: {primary.label} {primary.confidence * 100:.0f}%"
+            skala = max(0.45, min(h, w) / 700)
+            titik = (x1, max(18, y1 - 8))
+            (lebar, tinggi), _ = cv2.getTextSize(teks, cv2.FONT_HERSHEY_SIMPLEX, skala, 1)
+            cv2.rectangle(bgr, (titik[0], titik[1] - tinggi - 4),
+                          (titik[0] + lebar + 6, titik[1] + 4), HIJAU_BGR, -1)
+            cv2.putText(bgr, teks, (titik[0] + 3, titik[1]),
+                        cv2.FONT_HERSHEY_SIMPLEX, skala, (255, 255, 255), 1, cv2.LINE_AA)
     return Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+
+
+def _krop_utama(sumber, mentah, primary) -> Image.Image:
+    """Ambil crop objek dari citra resolusi penuh sebelum klasifikasi.
+
+    Kotak hijau dihitung pada versi thumbnail (`mentah`), jadi koordinatnya
+    diskalakan ke gambar asli. Bila kotak tidak tersedia, pakai crop tengah
+    persegi — sama seperti jalur kamera live — supaya latar tidak mendominasi.
+    """
+    penuh = _pil_dari_sumber(sumber)
+    if primary is not None and mentah is not None and mentah.width and mentah.height:
+        sx, sy = penuh.width / mentah.width, penuh.height / mentah.height
+        pad = max(4, int(min(primary.w, primary.h) * 0.10))
+        x1 = max(0, int((primary.x - pad) * sx))
+        y1 = max(0, int((primary.y - pad) * sy))
+        x2 = min(penuh.width, int((primary.x + primary.w + pad) * sx))
+        y2 = min(penuh.height, int((primary.y + primary.h + pad) * sy))
+        if x2 - x1 >= 32 and y2 - y1 >= 32:
+            return penuh.crop((x1, y1, x2, y2))
+    sisi = min(penuh.size)
+    x0, y0 = (penuh.width - sisi) // 2, (penuh.height - sisi) // 2
+    return penuh.crop((x0, y0, x0 + sisi, y0 + sisi))
 
 
 def siapkan_deteksi(sumber, model) -> None:
@@ -413,7 +439,10 @@ def render_klasifikasi() -> None:
                 else:
                     try:
                         with st.spinner("Memproses citra…"):
-                            hasil = predict(get_model(), sumber)
+                            mentah_k = st.session_state.get("deteksi_mentah")
+                            primary_k = st.session_state.get("deteksi_primary")
+                            krop = _krop_utama(sumber, mentah_k, primary_k)
+                            hasil = predict_blended(get_model(), sumber, krop)
                         st.session_state.result = hasil
                         log_prediction(nama, hasil)
                     except Exception as exc:  # noqa: BLE001

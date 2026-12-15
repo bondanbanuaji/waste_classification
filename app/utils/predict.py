@@ -95,3 +95,29 @@ def predict(model, source) -> Prediction:
         probabilities={name: float(p) for name, p in zip(CLASS_NAMES, probs)},
         inference_seconds=dt,
     )
+
+
+def predict_blended(model, source, crop, crop_weight: float = 0.60) -> Prediction:
+    """Gabungkan prediksi citra penuh dan crop objek.
+
+    Foto dari kamera/unggahan sering punya latar besar (orang, meja, dinding).
+    Model dilatih pada citra sampah yang objeknya hampir memenuhi frame, jadi
+    prediksi citra penuh bisa didominasi latar. Sebaliknya crop terlalu ketat
+    juga bisa kehilangan konteks. Menggabungkan keduanya (crop dibobot lebih
+    besar) lebih stabil untuk buah/bahan organik yang dipegang dekat kamera.
+    """
+    penuh = predict(model, source)
+    objek = predict(model, crop)
+    w = min(1.0, max(0.0, crop_weight))
+    gabungan = {
+        nama: (1.0 - w) * penuh.probabilities[nama] + w * objek.probabilities[nama]
+        for nama in CLASS_NAMES
+    }
+    label = max(CLASS_NAMES, key=lambda nama: gabungan[nama])
+    return Prediction(
+        label=label,
+        label_index=CLASS_NAMES.index(label),
+        confidence=gabungan[label],
+        probabilities=gabungan,
+        inference_seconds=penuh.inference_seconds + objek.inference_seconds,
+    )
