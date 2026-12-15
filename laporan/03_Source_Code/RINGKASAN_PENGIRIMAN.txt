@@ -1,0 +1,78 @@
+RINGKASAN PENGIRIMAN - KODE SUMBER PROYEK PCD
+Klasifikasi Sampah Organik & Anorganik Berbasis Pengolahan Citra Digital
+Kelompok 1 - Kelas Pagi A - Teknik Informatika - STT Wastukancana
+
+=====================================================================
+ISI ZIP
+=====================================================================
+
+01_Aplikasi_Streamlit/
+    Kode antarmuka Streamlit dan logika inferensi.
+    - streamlit_app.py     : orkestrator halaman (Beranda, Klasifikasi,
+                             Kinerja Model, Tentang)
+    - ui/theme.py          : token warna & CSS global (tanpa aset eksternal)
+    - ui/components.py     : komponen tampilan statis
+    - utils/predict.py     : kontrak inferensi (mapping label 0=Anorganik,
+                             1=Organik) - identik dengan model_training.py
+    - utils/detector.py    : estimasi area objek (classifier + GrabCut)
+    - utils/live_camera.py : kamera langsung via WebRTC + overlay
+    - utils/recommend.py   : saran penanganan & ambang keyakinan 0,60
+    - requirements.txt     : dependensi aplikasi (dibaca Streamlit Cloud)
+    - requirements_app.txt : alias lokal requirements.txt
+
+02_Pipeline_Data/
+    Kode akuisisi, inspeksi, pembersihan, preprocessing, dan split data.
+    - download_*.py        : unduh RealWaste (UCI) & kandidat TrashNet
+    - probe_*.py           : uji aksesibilitas sumber dataset
+    - dataset_inspection.py: metadata, resolusi, format berkas
+    - data_exploration.py  : visualisasi eksplorasi data (Gambar 2.x)
+    - data_quality.py      : penilaian kualitas (Tabel 2.5)
+    - data_cleaning.py     : seleksi subkategori & pembersihan
+    - data_preprocessing.py: RGB, resize 224x224, normalisasi, augmentasi
+    - dataset_split.py     : stratified group split 70:15:15
+    - requirements_data.txt: dependensi pipeline data
+
+03_Model_Training_Evaluasi/
+    - model_training.py    : MobileNetV2 + GAP + Dense(128) + Dropout(0,3)
+                             + Softmax(2); 2 tahap training; class weight
+    - verify_bab45.py      : cocokkan angka Bab IV/V dengan evaluation_metrics.json
+    - verify_final.py      : verifikasi akhir deliverable laporan
+    - verify_daftar.py     : cocokkan nomor daftar dengan posisi halaman PDF
+    - qa_text.py           : pemeriksaan layout PDF berbasis teks
+
+04_Pembangkitan_Laporan/
+    - build_report.py      : susun Bab II & Bab III laporan
+    - read_docx.py         : ekstraksi isi & struktur dokumen Word
+    - inspect_format.py    : inspeksi format langsung paragraf
+    - render_final.py      : render halaman kunci PDF ke PNG
+    - render_qa.py         : render PDF + contact sheet untuk QA
+
+05_Dokumentasi/
+    - README.md            : ringkasan proyek, fitur, hasil, cara menjalankan
+    - prd.md               : PRD & spesifikasi fungsional
+    - data_dictionary.md   : kamus data
+    - dataset_sources.md   : sumber dataset & lisensi
+    - delivery_report.md   : laporan pengiriman
+    - preprocessing_log.md : log persiapan data
+
+=====================================================================
+CATATAN PENTING
+=====================================================================
+1. Dataset tidak disertakan karena ukurannya besar (~4.752 citra asli,
+   4.257 citra terpilih). Sumber dan cara unduh ada di 05_Dokumentasi/
+   dataset_sources.md dan kode di 02_Pipeline_Data/download_*.py.
+2. Model terlatih (klasifikasi_sampah.keras) tidak disertakan karena
+   bukan source code. Model tersedia di repositori GitHub proyek:
+   https://github.com/bondanbanuaji/waste_classification
+3. File .ps1 (script PowerShell) dan helper sementara _*.py tidak
+   disertakan karena hanya dipakai saat revisi dokumen, bukan bagian
+   dari sistem klasifikasi.
+4. Untuk menjalankan aplikasi:
+       pip install -r requirements.txt
+       streamlit run app/streamlit_app.py
+   (jalankan dari folder utama waste_classification)
+5. Angka hasil model (akurasi 98,60% pada 641 citra uji, inferensi
+   0,3586 detik) bersumber dari Bab V laporan dan evaluation_metrics.json.
+
+Dibungkus pada: 2026-12-14
+=====================================================================
