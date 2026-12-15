@@ -1,0 +1,58 @@
+DAFTAR FILE - FOLDER LAPORAN
+Klasifikasi Sampah Organik & Anorganik Berbasis Pengolahan Citra Digital
+Kelompok 1 - Kelas Pagi A - Teknik Informatika - STT Wastukancana
+
+====================================================================
+SUSUNAN FOLDER
+====================================================================
+
+01_Laporan_Final/
+    Laporan akhir (docx) yang sudah direvisi, 42 halaman.
+
+02_Presentasi/
+    Slide presentasi 14 slide (pptx) + naskah pemateri (docx & pdf).
+    Catatan: PDF slide tidak disertakan; sumbernya ada di file .pptx.
+
+03_Source_Code/
+    Arsip kode sumber project, dipisah per fungsi (lihat isi zip).
+
+04_Template/
+    Template laporan PCD sebagai acuan format.
+
+05_JURNAL_REFERENSI/
+    22 berkas referensi laporan (20 unduhan penuh + 2 salinan konten
+    dari situs yang memblokir akses otomatis). Lihat 00_DAFTAR_REFERENSI.txt.
+
+====================================================================
+ISI FOLDER
+====================================================================
+
+[01_Laporan_Final]
+    Sistem_Klasifikasi_Sampah_Organik_dan_Anorganik_Berbasis_Pengolahan_Citra_Digital_Kelompok_1_Pagi_A.docx  (12.07 MB)
+
+[02_Presentasi]
+    Naskah_Presentasi_Klasifikasi_Sampah_Organik_Anorganik.docx  (41 KB)
+    Naskah_Presentasi_Klasifikasi_Sampah_Organik_Anorganik.pdf  (168 KB)
+    Presentasi_Klasifikasi_Sampah_Organik_Anorganik.pptx  (1.95 MB)
+
+[03_Source_Code]
+    Kode_Sumber_Waste_Classification.zip  (116 KB)
+
+[04_Template]
+    Template Laporan Project PCD.docx  (167 KB)
+
+[05_JURNAL_REFERENSI]
+    23 berkas (22 referensi + 1 daftar)
+    Detail: 00_DAFTAR_REFERENSI.txt
+
+====================================================================
+CATATAN
+====================================================================
+
+- File lock Word/PowerPoint (~$) sudah dibersihkan.
+- Daftar jurnal rujukan ada di bagian Sumber Referensi laporan akhir;
+  salinan berkasnya disimpan di folder 05_JURNAL_REFERENSI.
+- Model terlatih & dataset tidak ada di folder ini; keduanya ada di
+  repositori GitHub project (lihat README di arsip source code).
+
+Ditata ulang: 2026-12-14 23:20

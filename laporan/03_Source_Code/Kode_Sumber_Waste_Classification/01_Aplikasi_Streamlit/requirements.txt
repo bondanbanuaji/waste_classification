@@ -1,0 +1,23 @@
+# Dependensi aplikasi Streamlit
+# Berkas ini dibaca otomatis oleh Streamlit Community Cloud saat deploy.
+# Didukung Python 3.11–3.14.
+# Lokal:  python -m pip install -r requirements.txt
+#        python -m streamlit run app/streamlit_app.py
+
+streamlit==1.68.0
+keras==3.16.0
+numpy==2.5.5
+pillow==13.0.0
+pandas==3.1.2
+opencv-python-headless==5.1.0.95
+
+# TensorFlow disesuaikan dengan versi Python:
+# - Python <= 3.13 : 2.20.0 (sama dengan environment training)
+# - Python 3.14    : 2.22.0 (wheel cp314 tersedia; Streamlit Cloud default terbaru)
+tensorflow==2.20.0; python_version < "3.14"
+tensorflow==2.22.0; python_version >= "3.14"
+
+# Catatan:
+# - Kebutuhan pipeline data (matplotlib, seaborn, scikit-learn, dsb.)
+#   ada di requirements_data.txt dan tidak diperlukan untuk menjalankan aplikasi.
+# - streamlit-webrtc & av tidak dipakai lagi karena halaman Live Kamera dihapus.

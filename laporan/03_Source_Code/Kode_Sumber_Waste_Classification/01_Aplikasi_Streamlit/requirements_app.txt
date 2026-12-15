@@ -1,0 +1,4 @@
+# Dependensi aplikasi Streamlit — alias dari requirements.txt
+# requirements.txt adalah berkas utama yang dibaca Streamlit Community Cloud.
+
+-r requirements.txt
